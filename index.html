@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puy du Fou</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Puy du Fou">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#9f1239">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<style>
+:root{--ink:#1c1917;--quiet:#6b6560;--line:#e2ddd8;--paper:#ffffff;--page:#faf7f4;--rose:#9f1239}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(14px,env(safe-area-inset-left,0px))}
+.kicker{font-size:13px;color:var(--quiet);letter-spacing:.3px}
+h1{font-size:28px;line-height:1.15;margin:4px 0 10px}
+h2{font-size:20px;margin:22px 0 4px}
+.tabs{display:flex;gap:8px}
+button{font-family:inherit}
+.tab{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;padding:6px 8px}
+.tab.on{border-color:var(--ink);background:var(--ink);color:var(--page)}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--paper);margin-top:12px}
+.card h3,.ct{font-weight:800;font-size:18px;margin:0}
+.card p{margin:6px 0 0;line-height:1.45}
+.intro{margin:14px 0 0;line-height:1.45}
+.zoomrow{display:flex;gap:8px;margin-top:8px;align-items:center}
+.zoomrow .tab{flex:0 0 56px;font-size:22px}
+.hint{color:var(--quiet);font-size:14px}
+.board{margin-top:8px;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;max-height:78vh;background:var(--paper)}
+.inner{position:relative;width:100%}
+.inner img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.mk{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:20px;border:2px solid #fff;background:var(--rose);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.45);padding:0;line-height:1}
+.mk.on{width:40px;height:40px;background:#b45309;box-shadow:0 0 0 3px #fbbf24}
+.mk.done{background:#6b7280}
+.mk.on.done{background:#b45309}
+.credit{font-size:12px;color:var(--quiet);margin-top:4px}
+a{color:var(--ink)}
+.sel{border-color:var(--ink)}
+.selhead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.selhead .b{color:var(--quiet);font-size:14px;white-space:nowrap}
+.t{margin-top:4px;font-weight:700}
+.pl{color:var(--quiet)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--ink);color:var(--page);text-decoration:none;font-weight:700;font-size:16px;padding:0 14px;text-align:center}
+.g{margin-top:8px;text-align:center}
+.g a{color:var(--quiet);font-size:14px}
+.step{margin-top:8px;display:flex;gap:10px;align-items:stretch}
+.step.on{border-color:var(--ink)}
+.pick{flex:1;text-align:left;background:transparent;border:0;color:var(--ink);padding:0;cursor:pointer;min-height:48px;min-width:0}
+.pick .row{display:flex;gap:10px;align-items:center}
+.num{width:40px;height:40px;border-radius:20px;background:var(--ink);color:var(--page);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 40px}
+.num.done{background:var(--line);color:var(--ink)}
+.st{display:block;font-weight:800;overflow-wrap:anywhere}
+.st.done{text-decoration:line-through}
+.ss{display:block;color:var(--quiet);font-size:14px}
+.tick{width:52px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer;flex:0 0 52px}
+.tick.on{background:var(--ink);color:var(--page)}
+ul{margin:0;padding-left:18px;line-height:1.5}
+.dl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dl a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;text-align:center}
+.foot{color:var(--quiet);font-size:13px;margin-top:16px}
+.muted{color:var(--quiet)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Mercredi 30 et jeudi 31 décembre 2026 · Le Camp du Drap d'Or</div>
+  <h1>Parcours Puy du Fou</h1>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab on" id="day30" data-day="30">Mer. 30 déc.</button>
+    <button type="button" class="tab" id="day31" data-day="31">Jeu. 31 déc.</button>
+  </div>
+  <div id="luggage"></div>
+  <p class="intro" id="intro"></p>
+
+  <div class="tabs" style="margin-top:14px">
+    <button type="button" class="tab on" id="vplan" data-view="plan">Plan du parc</button>
+    <button type="button" class="tab" id="vsat" data-view="sat">Satellite</button>
+  </div>
+  <div class="zoomrow">
+    <button type="button" class="tab" id="zout" aria-label="Réduire">−</button>
+    <button type="button" class="tab" id="zin" aria-label="Agrandir">+</button>
+    <span class="hint">Touche un numéro, dans n'importe quel ordre. Agrandis avec + ou avec deux doigts.</span>
+  </div>
+  <div class="board" id="board"><div class="inner" id="inner"><img id="mapimg" src="plan.jpg" alt="Plan officiel du Puy du Fou" width="1600" height="2120"></div></div>
+  <div class="credit" id="credit"></div>
+  <div style="margin-top:6px"><a href="https://www.puydufou.com/france/fr/map" target="_blank" rel="noreferrer">Ouvrir le plan officiel sur le site du Puy du Fou</a></div>
+
+  <div id="detail"></div>
+  <h2 id="listh"></h2>
+  <div id="list"></div>
+
+  <h2>Vos billets et conditions</h2>
+  <div class="card"><ul>
+    <li>3 billets Puy du Fou 2 jours (2 adultes, 1 enfant), valables uniquement les 30 et 31 décembre 2026, jours consécutifs.</li>
+    <li>3 Pass Émotion 1 jour, valables uniquement le mercredi 30 décembre 2026. Places réservées jusqu'à 10 min avant le début.</li>
+    <li>Hôtel Le Camp du Drap d'Or, 1 nuit du 30 au 31 décembre, petit-déjeuner inclus, parking gratuit à l'hôtel.</li>
+    <li>Les spectacles sont maintenus en cas de pluie.</li>
+    <li>Aucun restaurant ni horaire de spectacle n'est réservé dans la confirmation.</li>
+    <li>Taxe de séjour à régler sur place, environ 1 € par personne et par nuit.</li>
+  </ul></div>
+
+  <h2>À prévoir</h2>
+  <div class="card"><ul>
+    <li>Un poncho ou un imperméable pour chacun, plutôt qu'un parapluie.</li>
+    <li>Plusieurs couches chaudes, des gants et un bonnet.</li>
+    <li>Des vêtements et des chaussettes secs dans la voiture.</li>
+    <li>Une fois le spectacle commencé, on ne peut plus entrer dans les tribunes.</li>
+  </ul></div>
+
+  <h2>Secours hors connexion</h2>
+  <div class="card">
+    <p style="margin-top:0">Télécharge ces fichiers et garde-les dans tes photos ou tes fichiers : ils s'ouvrent même sans réseau.</p>
+    <div class="dl">
+      <a href="parcours-puy-du-fou.pdf" download="parcours-puy-du-fou.pdf">Télécharger le parcours en PDF</a>
+      <a href="parcours-30-decembre.png" download="parcours-30-decembre.png">Télécharger l'image du mercredi 30 décembre</a>
+      <a href="parcours-31-decembre.png" download="parcours-31-decembre.png">Télécharger l'image du jeudi 31 décembre</a>
+    </div>
+  </div>
+  <p class="foot">Horaires vérifiés sur le programme officiel du 30 décembre, édition de 02:17, et du 31 décembre, édition de 04:53. Les cases cochées restent enregistrées sur ce téléphone.</p>
+</div>
+<script>
+const DATA = {"30":[{"id":"d30-0","n":"0","time":"Vers 10:00","title":"Se garer","place":"Parking Marignan, contre l'hôtel Le Camp du Drap d'Or","badge":"voiture","arrive":"Suis les panneaux « La Cité Nocturne – Les Hôtels du Puy du Fou »","info":"Parking gratuit inclus dans ton séjour. Le parking Marignan touche le côté nord des logeries du Camp du Drap d'Or (vu sur la vue aérienne). Le nom du parking réservé à l'hôtel n'est écrit nulle part : non recoupé. Si on t'envoie ailleurs, le parking Taillebourg touche le côté sud. Laisse la voiture au même endroit jusqu'au départ de demain.","mode":"d","lat":46.887394,"lon":-0.921508,"plan":[8.5,19.5],"sat":[79.95,65.44]},{"id":"d30-1","n":"1","time":"Vers 10:00","title":"Poser les valises à la réception","place":"Le Camp du Drap d'Or","badge":"hôtel","arrive":"Réception ouverte 24h/24","info":"Déposez les valises à la bagagerie de la réception, puis entrez dans le parc par l'accès de la Cité Nocturne. La chambre est disponible à partir de 16:00. Sur le plan du parc, l'hôtel est juste à côté de l'entrée « Cité Nocturne ».","mode":"w","lat":46.885959,"lon":-0.921234,"plan":[5.5,21.5],"sat":[81.52,79.24]},{"id":"d30-2","n":"2","time":"12:00 – 12:08","title":"Les Grandes Eaux","place":"L'étang","mapNo":"13","badge":"extérieur","arrive":"Sois sur place 10 min avant","info":"Petit spectacle de 8 min. Aujourd'hui il est joué à 10:00, 11:00 et 12:00 : la séance de 12:00 est la dernière.","mode":"w","lat":46.889855,"lon":-0.92923,"plan":[39.6,43.1],"sat":[35.83,41.78]},{"id":"d30-3","n":"3","time":"12:20 – 13:15","title":"Déjeuner à La Gargoulette","place":"À côté du Secret de la Lance","mapNo":"R","badge":"abri","info":"Restauration rapide, sur place ou à emporter. Ouvert aujourd'hui de 10:30 à 20:00. Adapte l'heure à la file d'attente.","mode":"w","lat":46.890995,"lon":-0.931964,"plan":[62.3,56.7],"sat":[20.21,30.82]},{"id":"d30-4","n":"4","time":"14:00 – 14:29","title":"Le Secret de la Lance","place":"Près de l'entrée principale","mapNo":"4","badge":"couvert","arrive":"Avec ton Pass Émotion, tu peux entrer jusqu'à 10 min avant","info":"29 min. Séances du jour : 11:00, 14:00 et 16:00.","mode":"w","lat":46.891218,"lon":-0.930933,"plan":[60.8,55.5],"sat":[26.1,28.68]},{"id":"d30-5","n":"5","time":"15:00 – 15:30","title":"La Renaissance du Château","place":"Le château","mapNo":"8","badge":"abri","arrive":"Visite libre, environ 30 min","info":"Horaire corrigé : aujourd'hui la visite est ouverte de 09:30 à 13:00 puis de 15:00 à 17:00. Elle est fermée à 14:40, l'heure prévue au départ. On y va donc à 15:00, juste après Le Secret de la Lance.","mode":"w","lat":46.892027,"lon":-0.930504,"plan":[47.7,64.3],"sat":[28.55,20.9]},{"id":"d30-6","n":"6","time":"15:45 – 16:19","title":"Le Dernier Panache","place":"Près de Chasseloup","mapNo":"6","badge":"couvert","arrive":"Avec ton Pass Émotion, tu peux entrer jusqu'à 10 min avant","info":"34 min. Séances du jour : 10:15, 11:30, 14:30, 15:45, 17:30 et 18:45.","mode":"w","lat":46.889932,"lon":-0.93399,"plan":[71.1,43.9],"sat":[8.63,41.04]},{"id":"d30-7","n":"7","time":"16:35 – 16:55","title":"Le Mystère de La Pérouse","place":"Saint-Philbert-le-Vieil","mapNo":"18","badge":"couvert","arrive":"Visite libre, environ 20 min","info":"Ouvert aujourd'hui de 12:30 à 20:00.","mode":"w","lat":46.88821,"lon":-0.930254,"plan":[48.7,29.8],"sat":[29.98,57.6]},{"id":"d30-8","n":"8","time":"17:45 – 18:15","title":"Les Noces de Feu","place":"Sur l'étang","mapNo":"20","badge":"extérieur","arrive":"Sois devant les tribunes à 17:15","info":"Spectacle nocturne de 30 min, inclus dans tes billets. Une fois commencé, on ne peut plus entrer dans les tribunes.","mode":"w","lat":46.889855,"lon":-0.92923,"plan":[36,48.2],"sat":[35.83,41.78],"star":true},{"id":"d30-9","n":"9","time":"18:20 – 19:00","title":"Dîner au Chaudron","place":"Face aux Vikings","mapNo":"O","badge":"abri","info":"Restauration rapide, sur place ou à emporter. Ouvert aujourd'hui de 10:15 à 20:30. Autre choix : La Taverne (H), à Font-Rognou.","mode":"w","lat":46.887279,"lon":-0.928716,"plan":[35.6,25.2],"sat":[38.77,66.55]},{"id":"d30-10","n":"10","time":"Heure à vérifier","title":"Le Mystère de Noël","place":"Stadium Gallo-Romain","mapNo":"1","badge":"extérieur","arrive":"Arrive 30 min avant","info":"30 min, inclus dans tes billets. L'heure de ce soir n'est pas publiée sur le programme du jour : non recoupé. Le 22 décembre, il était joué à 18:00, 19:30 et 21:00. Regarde l'heure dans l'application du parc. Le stade est à environ 10 min à pied des Noces de Feu.","mode":"w","lat":46.885005,"lon":-0.927769,"plan":[37.2,14.1],"sat":[44.18,88.41],"star":true},{"id":"d30-11","n":"11","time":"Après le spectacle","title":"Retour à l'hôtel","place":"Le Camp du Drap d'Or","badge":"hôtel","info":"Le stade est à environ 8 min à pied de l'hôtel. Si la chambre n'est pas encore prise, récupère les valises à la réception.","mode":"w","lat":46.885959,"lon":-0.921234,"plan":[5.5,21.5],"sat":[81.52,79.24]}],"31":[{"id":"d31-1","n":"1","time":"Avant 10:30","title":"Petit-déjeuner, valises et départ de la chambre","place":"Le Camp du Drap d'Or","badge":"hôtel","arrive":"Rends la chambre avant 10:30 (au plus tard à 11:00)","info":"Petit-déjeuner inclus. Mets les valises dans la voiture, garée au parking de l'hôtel, puis rends la chambre avant 10:30. La limite officielle est 11:00.","mode":"w","lat":46.885959,"lon":-0.921234,"plan":[5.5,21.5],"sat":[81.52,79.24]},{"id":"d31-6","n":"2","time":"11:00 – 11:28","title":"Le Mime et l'Étoile","place":"Près du Bourg Bérard","mapNo":"7","badge":"couvert","arrive":"Sois sur place à 10:45","info":"28 min. Séances de demain : 11:00, 14:00, 15:15 et 18:00.","mode":"w","lat":46.890908,"lon":-0.933801,"plan":[72.7,56.2],"sat":[9.71,31.66]},{"id":"d31-7","n":"3","time":"12:15 – 12:47","title":"Mousquetaire de Richelieu","place":"Côté entrée principale","mapNo":"5","badge":"couvert","arrive":"Sois sur place à 11:50","info":"32 min. Séances de demain : 12:15, 16:30 et 17:45.","mode":"w","lat":46.892928,"lon":-0.933663,"plan":[70.8,71.4],"sat":[10.5,12.23]},{"id":"d31-3","n":"4","time":"12:55 – 13:20","title":"Déjeuner rapide au Rendez-Vous des Ventres Faims","place":"Entre Les Vikings et La Pérouse","mapNo":"N","badge":"abri","info":"Restauration rapide. Ouvert demain de 10:15 à 21:00.","mode":"w","lat":46.887935,"lon":-0.929341,"plan":[42.6,30.4],"sat":[35.19,60.24]},{"id":"d31-4","n":"5","time":"13:30 – 13:52","title":"L'Épée du Roi Arthur","place":"Font-Rognou","mapNo":"9","badge":"extérieur","arrive":"Rejoins les tribunes dès la fin du déjeuner, à 13:20","info":"22 min. Séances de demain : 13:30, 15:00 et 16:00.","mode":"w","lat":46.887268,"lon":-0.928022,"plan":[33.6,20.9],"sat":[42.73,66.66]},{"id":"d31-5","n":"6","time":"14:00 – 14:18","title":"Le Premier Royaume","place":"Saint-Philbert-le-Vieil","mapNo":"10","badge":"couvert","arrive":"Visite libre, environ 18 min","info":"18 min. Entrée libre demain de 12:45 à 17:45.","mode":"w","lat":46.888736,"lon":-0.930462,"plan":[56.9,31.7],"sat":[28.79,52.54]},{"id":"d31-2","n":"7","time":"14:30 – 14:56","title":"Les Vikings","place":"Saint-Philbert-le-Vieil","mapNo":"2","badge":"extérieur","arrive":"Sois sur place à 14:15 : plus de Pass Émotion demain","info":"26 min. Séances de demain : 11:30, 14:30 et 16:00.","mode":"w","lat":46.886689,"lon":-0.929679,"plan":[40.4,23.7],"sat":[33.26,72.22]},{"id":"d31-8","n":"8","time":"15:15 – 16:00","title":"Départ en voiture pour Bordeaux","place":"Parking Marignan, puis Pullman Bordeaux Lac","badge":"voiture","arrive":"Marche vers le parking Marignan vers 15:15","info":"Départ entre 15:30 et 16:00 pour le Pullman Bordeaux Lac, arrivée vers 18:30 – 19:00 (environ 3 h de route). Départ au plus tard à 17:00. Repars du parking où tu t'es garé ce matin.","mode":"d","lat":46.887394,"lon":-0.921508,"plan":[8.5,19.5],"sat":[79.95,65.44]}]};
+const BADGE = {couvert:"Couvert","extérieur":"Extérieur",abri:"À l'abri","hôtel":"Hôtel",voiture:"Voiture"};
+const KEY = "puydufou-parcours-2026";
+let day = 30, view = "plan", sel = null, zoom = 1, done = {};
+try { const raw = localStorage.getItem(KEY); if (raw) done = JSON.parse(raw) || {}; } catch (e) {}
+const $ = (id) => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function apple(s){
+  const q = encodeURIComponent(s.title.replace(/'/g, "’"));
+  return "https://maps.apple.com/?daddr=" + s.lat.toFixed(6) + "," + s.lon.toFixed(6) + "&dirflg=" + s.mode + "&q=" + q;
+}
+function google(s){
+  return "https://www.google.com/maps/dir/?api=1&destination=" + s.lat.toFixed(6) + "," + s.lon.toFixed(6) + "&travelmode=" + (s.mode === "d" ? "driving" : "walking");
+}
+function steps(){ return DATA[String(day)]; }
+function markers(){
+  const seen = {};
+  return steps().map(s => {
+    const p = view === "plan" ? s.plan : s.sat;
+    const key = p[0].toFixed(1) + "," + p[1].toFixed(1);
+    const k = seen[key] || 0; seen[key] = k + 1;
+    return {s, x: p[0] + k * 3.2, y: p[1]};
+  });
+}
+function renderLuggage(){
+  $("luggage").innerHTML = day === 30
+    ? '<div class="card"><div class="ct">Valises : dépose-les à la réception dès l\'arrivée</div><p>Gare-toi au parking de l\'hôtel, dépose les valises à la bagagerie de la réception, puis va dans le parc. La chambre est disponible à partir de 16:00, et la réception est ouverte 24h/24. Les hôtels de la Cité Nocturne ont une bagagerie, dans la limite des places disponibles le jour de l\'arrivée. La gratuité n\'est pas précisée : non recoupé. Recoupé : page de l\'hôtel, foire aux questions officielle et réponse officielle du parc.</p><p>L\'hôtel est à environ 10 min à pied de l\'entrée du parc côté Cité Nocturne, donc pas besoin de revenir à la voiture dans la journée.</p></div>'
+    : '<div class="card"><div class="ct">Valises : dans la voiture avant 10:30</div><p>Rends la chambre avant 10:30 (au plus tard à 11:00) et mets les valises dans la voiture, restée au parking de l\'hôtel. Tu peux demander à la réception de les garder jusqu\'au départ, mais ce n\'est pas confirmé pour le jour du départ : non recoupé. Repars du parking Marignan entre 15:30 et 16:00, au plus tard à 17:00.</p></div>';
+  $("intro").textContent = day === 30
+    ? "Journée surtout à couvert l'après-midi, avec la pluie annoncée. Ton Pass Émotion est valable aujourd'hui seulement : il donne accès aux places réservées jusqu'à 10 min avant le début. Le soir, Les Noces de Feu puis Le Mystère de Noël."
+    : "Spectacles couverts le matin, puis visite et spectacles en extérieur l'après-midi. Départ entre 15:30 et 16:00 pour Bordeaux, au plus tard à 17:00. Demain, vous n'avez plus le Pass Émotion : arrive 30 min avant les grands spectacles.";
+}
+function spread(ms){
+  const W = $("inner").clientWidth || 328;
+  const H = $("inner").clientHeight || 434;
+  const pts = ms.map(m => ({s: m.s, x: m.x / 100 * W, y: m.y / 100 * H}));
+  const D = 37;
+  for (let it = 0; it < 60; it++) {
+    let moved = false;
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      let dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
+      let d = Math.hypot(dx, dy);
+      if (d < D) {
+        if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+        const push = (D - d) / 2 + 0.1;
+        const ux = dx / d, uy = dy / d;
+        pts[i].x -= ux * push; pts[i].y -= uy * push;
+        pts[j].x += ux * push; pts[j].y += uy * push;
+        moved = true;
+      }
+    }
+    pts.forEach(p => { p.x = Math.min(W - 21, Math.max(21, p.x)); p.y = Math.min(H - 21, Math.max(21, p.y)); });
+    if (!moved) break;
+  }
+  return pts.map(p => ({s: p.s, x: p.x / W * 100, y: p.y / H * 100}));
+}
+function renderMap(){
+  const img = $("mapimg");
+  if (view === "plan") { img.src = "plan.jpg"; img.alt = "Plan officiel du Puy du Fou"; img.width = 1600; img.height = 2120; $("inner").style.aspectRatio = "1600 / 2120"; }
+  else { img.src = "sat.jpg"; img.alt = "Vue satellite du Puy du Fou"; img.width = 1631; img.height = 1419; $("inner").style.aspectRatio = "1631 / 1419"; }
+  $("inner").style.width = (zoom * 100) + "%";
+  $("board").style.touchAction = zoom > 1 ? "none" : "pan-y";
+  $("inner").querySelectorAll(".mk").forEach(b => b.remove());
+  const placed = spread(markers());
+  placed.forEach(({s, x, y}) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "mk" + (sel === s.id ? " on" : "") + (done[s.id] ? " done" : "");
+    b.style.left = x + "%"; b.style.top = y + "%";
+    b.setAttribute("aria-label", "Étape " + s.n + " " + s.title);
+    b.dataset.id = s.id;
+    b.textContent = s.n;
+    b.addEventListener("click", () => choose(s.id));
+    $("inner").appendChild(b);
+  });
+  $("credit").textContent = (view === "plan" ? "Plan © Puy du Fou" : "Vue satellite © Esri, Maxar, Earthstar Geographics. Image intégrée, lisible même sans réseau.") + " Les étapes 0 et 1 sont placées à l'entrée « Cité Nocturne », car l'hôtel est juste à côté, hors du plan.";
+  $("vplan").classList.toggle("on", view === "plan");
+  $("vsat").classList.toggle("on", view === "sat");
+}
+function renderDetail(){
+  const s = steps().find(x => x.id === sel);
+  if (!s) { $("detail").innerHTML = '<div class="card muted">Touche un numéro sur la carte ou dans la liste pour voir l\'étape et lancer l\'itinéraire.</div>'; return; }
+  $("detail").innerHTML = '<div class="card sel" id="selcard"><div class="selhead"><div class="ct">' + esc(s.n) + ' · ' + esc(s.title) + '</div><div class="b">' + esc(BADGE[s.badge]) + '</div></div>'
+    + '<div class="t">' + esc(s.time) + '</div>'
+    + '<div class="pl">' + esc(s.place) + (s.mapNo ? ' · n° ' + esc(s.mapNo) + ' sur le plan' : '') + '</div>'
+    + (s.arrive ? '<div style="margin-top:4px">' + esc(s.arrive) + '</div>' : '')
+    + '<p>' + esc(s.info) + '</p>'
+    + '<a class="btn plans" data-id="' + esc(s.id) + '" href="' + esc(apple(s)) + '" target="_blank" rel="noreferrer">' + (s.mode === "d" ? "Itinéraire en voiture dans Plans" : "Itinéraire à pied dans Plans") + '</a>'
+    + '<div class="g"><a href="' + esc(google(s)) + '" target="_blank" rel="noreferrer">Ouvrir dans Google Maps</a></div></div>';
+}
+function renderList(){
+  const st = steps();
+  const n = st.filter(s => done[s.id]).length;
+  $("listh").textContent = (day === 30 ? "Mercredi 30 décembre" : "Jeudi 31 décembre") + " · " + n + "/" + st.length + " faites";
+  $("list").innerHTML = st.map(s => '<div class="card step' + (sel === s.id ? " on" : "") + '" data-id="' + esc(s.id) + '">'
+    + '<button type="button" class="pick" data-id="' + esc(s.id) + '"><span class="row"><span class="num' + (done[s.id] ? " done" : "") + '">' + esc(s.n) + '</span><span style="min-width:0"><span class="st' + (done[s.id] ? " done" : "") + '">' + esc(s.title) + '</span><span class="ss">' + esc(s.time) + ' · ' + esc(BADGE[s.badge]) + (s.mapNo ? ' · n° ' + esc(s.mapNo) : '') + '</span></span></span></button>'
+    + '<button type="button" class="tick' + (done[s.id] ? " on" : "") + '" data-tick="' + esc(s.id) + '" aria-pressed="' + (!!done[s.id]) + '" aria-label="Étape faite : ' + esc(s.title) + '">' + (done[s.id] ? "✓" : "") + '</button></div>').join("");
+  $("list").querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => choose(b.dataset.id)));
+  $("list").querySelectorAll(".tick").forEach(b => b.addEventListener("click", () => toggle(b.dataset.tick)));
+}
+function renderAll(){
+  $("day30").classList.toggle("on", day === 30);
+  $("day31").classList.toggle("on", day === 31);
+  renderLuggage(); renderMap(); renderDetail(); renderList();
+}
+function choose(id){
+  sel = id; renderMap(); renderDetail(); renderList();
+  setTimeout(() => { const c = $("selcard"); if (c) c.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 30);
+}
+function toggle(id){
+  done[id] = !done[id];
+  try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+  renderMap(); renderList();
+}
+$("day30").onclick = () => { day = 30; sel = null; renderAll(); window.scrollTo(0, 0); };
+$("day31").onclick = () => { day = 31; sel = null; renderAll(); window.scrollTo(0, 0); };
+$("vplan").onclick = () => { view = "plan"; renderMap(); };
+$("vsat").onclick = () => { view = "sat"; renderMap(); };
+$("zout").onclick = () => { zoom = Math.max(1, zoom - 0.5); renderMap(); };
+$("zin").onclick = () => { zoom = Math.min(3, zoom + 0.5); renderMap(); };
+(function(){
+  const board = $("board"); const pts = new Map(); let pinch = null;
+  board.addEventListener("pointerdown", e => { pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (pts.size === 2) { const [a,b] = [...pts.values()]; pinch = {d: Math.hypot(a.x-b.x, a.y-b.y), z: zoom}; } });
+  board.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (pts.size === 2 && pinch) { const [a,b] = [...pts.values()]; const d = Math.hypot(a.x-b.x, a.y-b.y); zoom = Math.min(3, Math.max(1, pinch.z * (d / pinch.d))); $("inner").style.width = (zoom*100) + "%"; } });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) { if (pinch) renderMap(); pinch = null; } };
+  board.addEventListener("pointerup", up); board.addEventListener("pointercancel", up);
+})();
+renderAll();
+window.addEventListener("resize", () => renderMap());
+</script>
+</body>
+</html>
